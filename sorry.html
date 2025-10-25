@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sorry Garima — From Saksham</title>
+<style>
+:root{
+  --bg:#fff0f6;
+  --accent:#ff6b9a;
+  --accent-2:#ff9ab8;
+  --text:#4a2a3a;
+  --soft:#ffdfee;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:'Comic Sans MS','Segoe UI',sans-serif;background:linear-gradient(180deg,var(--bg),#fff6fb);color:var(--text);overflow:hidden}
+
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;position:relative;overflow:hidden}
+.card{width:980px;max-width:98vw;background:radial-gradient(circle at 10% 10%, rgba(255,255,255,0.9), rgba(255,255,255,0.6)), linear-gradient(180deg, rgba(255,242,249,0.8), rgba(255,245,249,0.95));border-radius:20px;box-shadow:0 12px 40px rgba(160,90,130,0.15);padding:36px;position:relative;overflow:hidden}
+
+/* Rain of I love you */
+.rain-love{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:1}
+.rain-love span{position:absolute;color:var(--accent);font-weight:700;animation:fall 5s linear infinite;opacity:0.8;font-size:14px}
+@keyframes fall{0%{transform:translateY(-10px) rotate(0deg);opacity:0.8}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* Sparkles */
+.sparkles{position:absolute;inset:0;pointer-events:none}
+.sparkles .s{position:absolute;width:8px;height:8px;background:radial-gradient(circle, #fff, var(--soft));border-radius:50%;opacity:0.9;filter:blur(1px);animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:0.2;transform:scale(0.8)}50%{opacity:1;transform:scale(1.3)}}
+
+/* header */
+.header{display:flex;gap:14px;align-items:center;z-index:2;position:relative}
+.avatar{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 6px 18px rgba(255,120,160,0.18)}
+.title{font-size:20px;font-weight:700}
+.subtitle{font-size:14px;color:#6b4356;margin-top:6px}
+
+.content{display:flex;gap:28px;align-items:center;margin-top:18px;flex-wrap:wrap;z-index:2;position:relative}
+.left{flex:1;min-width:260px}
+.right{flex:1;min-width:260px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+
+/* Heart */
+.heart{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), transparent), linear-gradient(180deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(255,110,150,0.3);cursor:pointer;animation:beat 1s infinite cubic-bezier(.2,.9,.2,1);transition:0.3s all;position:relative;z-index:2}
+.heart svg{width:110px;height:110px;filter:drop-shadow(0 0 10px rgba(255,200,220,0.8))}
+.heart:hover{box-shadow:0 0 40px rgba(255,110,150,0.6);transform:scale(1.1);}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.15)}50%{transform:scale(1)}}
+
+/* message */
+.msg{background:rgba(255,255,255,0.6);border-radius:14px;padding:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6);backdrop-filter: blur(4px)}
+.msg p{margin:0 0 10px 0;line-height:1.45;font-size:16px}
+.msg p.lead{font-weight:700;font-size:18px}
+.reveal{margin-top:18px;font-size:20px;font-weight:800;color:var(--accent);opacity:0;transform:translateY(8px) scale(.98);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.9,.2,1)}
+.reveal.show{opacity:1;transform:translateY(0) scale(1)}
+
+/* Floating hearts */
+.float-hearts{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:0}
+.fheart{position:absolute;width:26px;height:26px;opacity:0;transform:translateY(0) scale(0.6);animation:floatUp linear forwards}
+@keyframes floatUp{0%{opacity:0;transform:translateY(40px) scale(.6)}10%{opacity:1}100%{opacity:0;transform:translateY(-240px) scale(1.1)}}
+
+/* Kitty */
+.kitty{position:absolute;width:60px;height:60px;bottom:20px;left:-80px;z-index:3;transition:all 2s cubic-bezier(.2,.9,.2,1);font-size:50px}
+.kitty.flower{transform: translate(400px,-120px) scale(1.2);}
+
+/* Big popup I LOVE YOU GARI */
+.popup-message{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%) scale(0);
+  font-size:50px;
+  color:#ff007f;
+  font-weight:bold;
+  text-align:center;
+  opacity:0;
+  z-index:5;
+  transition:transform 0.5s ease-out, opacity 0.5s ease-out;
+}
+.popup-message.show{
+  animation:pop 0.6s ease forwards;
+}
+.popup-message small{
+  display:block;
+  font-size:22px;
+  margin-top:12px;
+  color:#ff3399;
+}
+
+@keyframes pop{
+  0%{transform:translate(-50%, -50%) scale(0); opacity:0}
+  60%{transform:translate(-50%, -50%) scale(1.2); opacity:1}
+  100%{transform:translate(-50%, -50%) scale(1); opacity:1}
+}
+
+/* footer */
+.footer{margin-top:18px;font-size:13px;color:#6b4356}
+
+@media (max-width:680px){
+  .heart{width:140px;height:140px}
+  .heart svg{width:86px;height:86px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="rain-love" id="rain"></div>
+
+  <div class="card">
+    <div class="sparkles">
+      <div class="s" style="left:10%;top:20%;animation-delay:0s"></div>
+      <div class="s" style="left:30%;top:10%;animation-delay:.6s"></div>
+      <div class="s" style="left:60%;top:15%;animation-delay:1.2s"></div>
+    </div>
+
+    <div class="header">
+      <div class="avatar">SG</div>
+      <div>
+        <div class="title">A tiny, very sincere sorry</div>
+        <div class="subtitle">For Garima — open this with your cutest smile 💕</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="left">
+        <div class="msg">
+          <p class="lead">I’m sorry, Garima… 💕</p>
+          <p>I never meant to sound rude — not even for a second. Maybe my words came out wrong, but my heart always speaks softly for you. 💗</p>
+          <p>You’re my favorite kind of magic — the kind that makes everything better just by smiling. ✨</p>
+          <p>Please don’t stay mad… I miss your cute face already. 😔</p>
+          <div class="footer">Tap the heart to reveal a surprise 💞</div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="heart" id="heart">
+          <svg viewBox="0 0 24 24" fill="white">
+            <path d="M12 21s-7.2-4.8-9.2-7.4C-0.8 9.9 3.1 6 6.5 7.8c1.7.9 2.2 2.9 2.7 3.9.5-1 1-3 2.7-3.9 3.4-1.8 7.3 2.1 3.7 5.8C19.2 16.2 12 21 12 21z"/>
+          </svg>
+        </div>
+        <div class="reveal" id="reveal">💞 I love you — from Saksham (Not your friend but something something 💓)</div>
+      </div>
+    </div>
+    <div class="float-hearts"></div>
+    <div class="kitty" id="kitty">🐱🌸</div>
+    <div class="popup-message" id="popup">I LOVE YOU GARI ❤️<small>— from Saksham (NOT YOUR FRIEND BUT SOMETHING SOMETHING 💓)</small></div>
+  </div>
+</div>
+
+<script>
+const heart=document.getElementById('heart');
+const reveal=document.getElementById('reveal');
+const floatLayer=document.querySelector('.float-hearts');
+const rain=document.getElementById('rain');
+const kitty=document.getElementById('kitty');
+const popup=document.getElementById('popup');
+
+function spawnFloatingHeart(){
+  const h=document.createElement('div');
+  h.className='fheart';
+  h.style.left=Math.random()*100+'%';
+  const size=10+Math.random()*20;
+  h.style.width=size+'px';h.style.height=size+'px';
+  h.innerHTML='<svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-7.2-4.8-9.2-7.4C-0.8 9.9 3.1 6 6.5 7.8c1.7.9 2.2 2.9 2.7 3.9.5-1 1-3 2.7-3.9 3.4-1.8 7.3 2.1 3.7 5.8C19.2 16.2 12 21 12 21z"/></svg>';
+  h.style.animationDuration=3+Math.random()*3+'s';
+  floatLayer.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+
+function spawnRain(){
+  const span=document.createElement('span');
+  span.innerText='I love you';
+  span.style.left=Math.random()*100+'%';
+  span.style.animationDuration=4+Math.random()*3+'s';
+  rain.appendChild(span);
+  setTimeout(()=>span.remove(),7000);
+}
+
+setInterval(spawnFloatingHeart,400);
+setInterval(spawnRain,300);
+
+let revealed=false;
+heart.addEventListener('click',()=>{
+  if(revealed)return;
+  revealed=true;
+
+  // Reveal message
+  reveal.classList.add('show');
+
+  // Make heart glow and beat faster
+  heart.style.animation='beat 0.6s infinite cubic-bezier(.2,.9,.2,1)';
+  heart.style.boxShadow='0 0 50px rgba(255,110,150,0.8)';
+
+  // Spawn more hearts
+  for(let i=0;i<20;i++)setTimeout(spawnFloatingHeart,i*100);
+
+  // Kitty animation
+  kitty.classList.add('flower');
+
+  // Show big popup with bounce
+  popup.classList.add('show');
+
+  // optional confetti hearts
+  setTimeout(()=>{for(let i=0;i<30;i++)setTimeout(spawnFloatingHeart,i*50)},1000);
+});
+</script>
+</body>
+</html>
